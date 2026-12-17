@@ -1,0 +1,34 @@
+name: Temporary dependency security remediation
+on:
+  push:
+    branches: [fix/security-vite-semver-20261218]
+permissions:
+  contents: write
+jobs:
+  remediate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Resolve vulnerable dependencies without running lifecycle scripts
+        run: |
+          npm audit fix --package-lock-only --ignore-scripts
+          npm audit --audit-level=low
+          git diff --stat
+          git diff --exit-code -- . ':!package.json' ':!package-lock.json'
+      - name: Commit only dependency updates and remove temporary workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "${GITHUB_REF_NAME}" = "fix/security-vite-semver-20261218"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git rm .github/workflows/temporary-security-remediation.yml
+          git commit -m "fix(deps): resolve Vite and semver security vulnerabilities"
+          gh auth setup-git
+          git push origin HEAD:refs/heads/fix/security-vite-semver-20261218
