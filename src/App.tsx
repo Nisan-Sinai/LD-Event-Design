@@ -1536,9 +1536,9 @@ export default function App() {
       {/* --- לוגו וכותרת ראשית --- */}
       <header className="bg-white border-b border-[#EAE3D2] shadow-sm sticky top-0 z-50 no-print">
         <div className="max-w-4xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <Link to="/" className="flex items-center gap-2.5 group" aria-label={t('nav.home')}>
+          <Link to="/" className="flex items-center gap-2.5 group">
             <div className="bg-[#B29259] text-white p-2 rounded-full shadow-md group-hover:scale-105 transition-transform">
-              <Sparkles className="w-5.5 h-5.5 animate-pulse" />
+              <Sparkles className="w-5.5 h-5.5 animate-pulse" aria-hidden="true" />
             </div>
             <div className="text-start">
               <h1 className="text-xl sm:text-2xl font-bold text-[#8C6D3F] font-serif tracking-wide">LD Event Design</h1>
