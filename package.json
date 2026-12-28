@@ -17,8 +17,8 @@
     "qa": "npm run audit:prod && npm run type-check && npm run test:coverage && npm run build && npm run test:e2e"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.120.1",
-    "lucide-react": "^1.94.0",
+    "@supabase/supabase-js": "^2.121.0",
+    "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.5"
